@@ -1,0 +1,52 @@
+
+const express = require('express');
+const cookieParser = require('cookie-parser');
+const cors = require('cors');
+const helmet = require('helmet');
+const { rateLimit } = require('express-rate-limit');
+
+const { errorHandler, notFound } = require('./middleware/errors');
+
+const authRoutes = require('./routes/auth');
+const productRoutes = require('./routes/products');
+const cartRoutes = require('./routes/cart');
+const orderRoutes = require('./routes/orders');
+
+const app = express();
+
+app.disable('x-powered-by');
+app.use(helmet());
+
+app.use(cors({
+  origin: process.env.FRONTEND_URL,
+  credentials: true,
+}));
+
+app.use(express.json());
+app.use(cookieParser());
+
+// Rate Limiter
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  limit: 10, // Maximum 10 requests
+  message: {
+    error: 'Too many requests. Please try again later.',
+  },
+});
+
+// Health Check
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok' });
+});
+
+// Routes
+app.use('/api/auth', authLimiter, authRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/cart', cartRoutes);
+app.use('/api/orders', orderRoutes);
+
+// Error Handling
+app.use(notFound);
+app.use(errorHandler);
+
+module.exports = app;

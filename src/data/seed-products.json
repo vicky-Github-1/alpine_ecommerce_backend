@@ -1,0 +1,246 @@
+[
+  {
+    "name": "Premium Ceramic Vase",
+    "category": "Home Decor",
+    "price": 1299,
+    "originalPrice": 1899,
+    "rating": 4.8,
+    "reviews": 124,
+    "badge": "Bestseller",
+    "description": "Bring timeless elegance to your living space with this beautifully crafted premium ceramic vase. Designed to complement modern and classic interiors.",
+    "images": [
+      "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=900",
+      "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=900"
+    ],
+    "inStock": true,
+    "specifications": [
+      "Premium glazed ceramic",
+      "Approx. 24 cm height",
+      "Indoor decorative use",
+      "Hand wash recommended"
+    ],
+    "faqs": [
+      {
+        "question": "Is the vase suitable for fresh flowers?",
+        "answer": "Yes, it can hold fresh stems. Add water gradually and dry the exterior after handling."
+      },
+      {
+        "question": "Does each vase look exactly alike?",
+        "answer": "The premium glaze and handcrafted finish may create small natural variations."
+      }
+    ]
+  },
+  {
+    "name": "Minimal Table Lamp",
+    "category": "Lighting",
+    "price": 2199,
+    "originalPrice": 2799,
+    "rating": 4.6,
+    "reviews": 89,
+    "badge": "Popular",
+    "description": "A beautifully designed minimal table lamp that creates a warm and relaxing atmosphere in your home.",
+    "images": [
+      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900",
+      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900&sat=-20"
+    ],
+    "inStock": true,
+    "specifications": [
+      "Powder-coated metal body",
+      "Warm white LED compatible",
+      "Approx. 38 cm height",
+      "Standard plug connection"
+    ],
+    "faqs": [
+      {
+        "question": "Which bulb does this lamp use?",
+        "answer": "Use a compatible E27 LED bulb. Check the local lamp rating before installation."
+      },
+      {
+        "question": "Is the cable switch included?",
+        "answer": "The listed table lamp includes an accessible inline switch."
+      }
+    ]
+  },
+  {
+    "name": "Modern Lounge Chair",
+    "category": "Furniture",
+    "price": 5999,
+    "originalPrice": 7499,
+    "rating": 4.9,
+    "reviews": 210,
+    "badge": "New Arrival",
+    "description": "Experience exceptional comfort and contemporary design with this modern lounge chair. A perfect addition to your living room.",
+    "images": [
+      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=900",
+      "https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=900"
+    ],
+    "inStock": true,
+    "specifications": [
+      "Solid frame construction",
+      "Upholstered seat and back",
+      "Approx. 74 cm seat height",
+      "Indoor use"
+    ],
+    "faqs": [
+      {
+        "question": "Does assembly require special tools?",
+        "answer": "The chair is supplied with straightforward assembly instructions and standard included fittings."
+      },
+      {
+        "question": "How should the upholstery be cleaned?",
+        "answer": "Vacuum regularly and use a mild upholstery cleaner on a small hidden area first."
+      }
+    ]
+  },
+  {
+    "name": "Elegant Ceramic Mug",
+    "category": "Kitchen",
+    "price": 599,
+    "originalPrice": 899,
+    "rating": 4.7,
+    "reviews": 156,
+    "badge": null,
+    "description": "Enjoy your favourite beverages in this elegant ceramic mug, crafted for everyday comfort and style.",
+    "images": [
+      "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=900",
+      "https://images.unsplash.com/photo-1577937927133-66ef06acdf18?w=900"
+    ],
+    "inStock": true,
+    "specifications": [
+      "Glazed stoneware",
+      "Approx. 350 ml capacity",
+      "Dishwasher safe",
+      "Food-safe finish"
+    ],
+    "faqs": [
+      {
+        "question": "Can it be used in a microwave?",
+        "answer": "It can be used for microwave reheating unless the item carries a specific printed restriction."
+      },
+      {
+        "question": "Is the mug sold individually?",
+        "answer": "Yes, this listing is for one mug."
+      }
+    ]
+  },
+  {
+    "name": "Luxury Wall Clock",
+    "category": "Home Decor",
+    "price": 1499,
+    "originalPrice": 1999,
+    "rating": 4.5,
+    "reviews": 76,
+    "badge": null,
+    "description": "Add a sophisticated touch to your walls with this timeless decorative wall clock.",
+    "images": [
+      "https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=900"
+    ],
+    "inStock": true,
+    "specifications": [
+      "Metal face and frame",
+      "Silent sweep movement",
+      "Approx. 30 cm diameter",
+      "Battery operated"
+    ],
+    "faqs": [
+      {
+        "question": "Does it include a battery?",
+        "answer": "A battery is not included unless stated by the final packaging."
+      },
+      {
+        "question": "Can it be mounted outdoors?",
+        "answer": "This clock is intended for dry indoor spaces."
+      }
+    ]
+  },
+  {
+    "name": "Wooden Side Table",
+    "category": "Furniture",
+    "price": 3499,
+    "originalPrice": 4299,
+    "rating": 4.8,
+    "reviews": 98,
+    "badge": "Trending",
+    "description": "A versatile wooden side table with a clean design, perfect for modern interiors.",
+    "images": [
+      "https://images.unsplash.com/photo-1499933374294-4584851497cc?w=900"
+    ],
+    "inStock": true,
+    "specifications": [
+      "Natural wood finish",
+      "Stable rectangular top",
+      "Approx. 45 x 45 cm",
+      "Protective floor pads"
+    ],
+    "faqs": [
+      {
+        "question": "Does the table arrive assembled?",
+        "answer": "Assembly level depends on the final packaged edition. Follow the included setup guide."
+      },
+      {
+        "question": "Can it hold a table lamp?",
+        "answer": "Yes, the top is suitable for lamps and similarly sized everyday items."
+      }
+    ]
+  },
+  {
+    "name": "Decorative Table Light",
+    "category": "Lighting",
+    "price": 1799,
+    "originalPrice": 2299,
+    "rating": 4.6,
+    "reviews": 67,
+    "badge": null,
+    "description": "Create a cosy atmosphere with this elegant decorative table light.",
+    "images": [
+      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900"
+    ],
+    "inStock": true,
+    "specifications": [
+      "Metal and fabric shade",
+      "Warm white bulb compatible",
+      "Touch-accessible switch",
+      "Indoor use"
+    ],
+    "faqs": [
+      {
+        "question": "Which bulb type is recommended?",
+        "answer": "Use a low-heat LED bulb within the fixture's rated wattage."
+      },
+      {
+        "question": "Can the shade be removed?",
+        "answer": "The shade can be handled separately for cleaning after the light is switched off and cool."
+      }
+    ]
+  },
+  {
+    "name": "Classic Coffee Mug",
+    "category": "Kitchen",
+    "price": 499,
+    "originalPrice": 699,
+    "rating": 4.4,
+    "reviews": 54,
+    "badge": null,
+    "description": "A simple and stylish coffee mug designed for your everyday coffee moments.",
+    "images": [
+      "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=900"
+    ],
+    "inStock": true,
+    "specifications": [
+      "Glazed ceramic",
+      "Approx. 300 ml capacity",
+      "Comfort grip handle",
+      "Dishwasher safe"
+    ],
+    "faqs": [
+      {
+        "question": "Is the mug safe for hot drinks?",
+        "answer": "Yes, it is made for hot and cold beverages within normal household use."
+      },
+      {
+        "question": "Are multiple mugs included?",
+        "answer": "The selected price covers one mug."
+      }
+    ]
+  }
+]
