@@ -20,10 +20,11 @@ app.disable('x-powered-by');
 app.use(helmet());
 
 const allowedOrigins = [
+  process.env.FRONTEND_URL && process.env.FRONTEND_URL.replace(/\/+$/, ''),
   'https://alpineecommercefrontend.vercel.app',
   'https://alpineecommercefrontend-git-main-shubhams-projects-3bcc6470.vercel.app',
   'http://localhost:5173',
-];
+].filter(Boolean);
 
 app.use(cors({
   origin: (origin, callback) => {
@@ -44,7 +45,7 @@ app.use(cookieParser());
 // Rate Limiter
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  limit: 10, // Maximum 10 requests
+  limit: 50, // Maximum 10 requests
   message: {
     error: 'Too many requests. Please try again later.',
   },

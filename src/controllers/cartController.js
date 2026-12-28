@@ -95,7 +95,8 @@ exports.merge = async (req, res) => {
 
   const ids = [...quantities.keys()];
   const products = await Product.find({ _id: { $in: ids } });
-  if (products.length !== ids.length) throw httpError(404, 'One or more products were not found');
+  const foundProductIds = new Set(products.map((product) => product._id.toString()));
+  const removedProductIds = ids.filter((id) => !foundProductIds.has(id));
   if (products.some((product) => !product.inStock)) throw httpError(409, 'One or more products are out of stock');
 
   const cart = await findOrCreateCart(req.user._id);
@@ -106,9 +107,9 @@ exports.merge = async (req, res) => {
     if (item) item.quantity += quantity;
     else cart.items.push({ product: product._id, quantity });
   }
-  if (ids.length) {
+  if (products.length) {
     cart.revision += 1;
     await cart.save();
   }
-  res.json({ items: await responseItems(cart) });
+  res.json({ items: await responseItems(cart), removedProductIds });
 };

@@ -3,11 +3,12 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
 const COOKIE_NAME = 'shop_token';
+const isProduction = process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER);
 
 const COOKIE_OPTIONS = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === 'production',
-  sameSite: 'lax',
+  secure: isProduction,
+  sameSite: isProduction ? 'none' : (process.env.COOKIE_SAME_SITE || 'lax'),
   path: '/',
 };
 
