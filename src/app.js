@@ -3,6 +3,7 @@ const express = require('express');
 const cookieParser = require('cookie-parser');
 const cors = require('cors');
 const helmet = require('helmet');
+const mongoose = require('mongoose');
 const { rateLimit } = require('express-rate-limit');
 
 const { errorHandler, notFound } = require('./middleware/errors');
@@ -40,6 +41,16 @@ app.get('/', (req, res) => {
   res.status(200).json({
     success: true,
     message: 'Alpine Ecommerce API is running',
+  });
+});
+
+
+
+app.get('/api/db-check', (req, res) => {
+  res.json({
+    readyState: mongoose.connection.readyState,
+    database: mongoose.connection.name,
+    host: mongoose.connection.host,
   });
 });
 
