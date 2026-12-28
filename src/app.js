@@ -26,6 +26,7 @@ const allowedOrigins = [
   'http://localhost:5173',
 ].filter(Boolean);
 
+
 app.use(cors({
   origin: (origin, callback) => {
     if (!origin || allowedOrigins.includes(origin)) {
@@ -34,10 +35,18 @@ app.use(cors({
 
     return callback(new Error('Not allowed by CORS'));
   },
+
   credentials: true,
+
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+
+  allowedHeaders: [
+    'Content-Type',
+    'Authorization',
+    'idempotency-key',
+  ],
 }));
+
 
 app.use(express.json());
 app.use(cookieParser());
@@ -45,7 +54,7 @@ app.use(cookieParser());
 // Rate Limiter
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  limit: 50, // Maximum 10 requests
+  limit: 50, // Maximum 50 requests
   message: {
     error: 'Too many requests. Please try again later.',
   },
