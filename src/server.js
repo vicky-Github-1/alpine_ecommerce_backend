@@ -1,8 +1,11 @@
 
 const path = require('node:path');
-require('dotenv').config({
-  path: path.resolve(__dirname, '..', '.env'),
-});
+
+if (!process.env.VERCEL) {
+  require('dotenv').config({
+    path: path.resolve(__dirname, '..', '.env'),
+  });
+}
 
 const mongoose = require('mongoose');
 const app = require('./app');
@@ -20,39 +23,39 @@ const connectDB = async () => {
     return mongoose.connection;
   }
 
-  if (!connectionPromise || mongoose.connection.readyState === 0) {
-    connectionPromise = mongoose
-      .connect(process.env.MONGODB_URI, {
+  if (!connectionPromise) {
+    connectionPromise = mongoose.connect(
+      process.env.MONGODB_URI,
+      {
         serverSelectionTimeoutMS: 10000,
-      })
-      .catch((error) => {
-        connectionPromise = null;
-        throw error;
-      });
+      }
+    ).catch((error) => {
+      connectionPromise = null;
+      throw error;
+    });
   }
 
   await connectionPromise;
+
   return mongoose.connection;
 };
 
 // Vercel serverless handler
-const handler = async (req, res) => {
-  try {
-    await connectDB();
-    return app(req, res);
-  } catch (error) {
-    console.error('MongoDB connection failed:', error);
+if (process.env.VERCEL) {
+  module.exports = async (req, res) => {
+    try {
+      await connectDB();
+      return app(req, res);
+    } catch (error) {
+      console.error('MongoDB connection failed:', error);
 
-    return res.status(503).json({
-      error: 'Database connection unavailable',
-    });
-  }
-};
-
-module.exports = handler;
-
-// Local development server
-if (!process.env.VERCEL) {
+      return res.status(503).json({
+        error: 'Database connection unavailable',
+      });
+    }
+  };
+} else {
+  // Local development server
   const startServer = async () => {
     try {
       await connectDB();

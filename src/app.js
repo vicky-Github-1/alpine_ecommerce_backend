@@ -34,6 +34,15 @@ const authLimiter = rateLimit({
   },
 });
 
+
+// Root endpoint
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'Alpine Ecommerce API is running',
+  });
+});
+
 // Health Check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
