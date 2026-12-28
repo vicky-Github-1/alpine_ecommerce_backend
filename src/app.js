@@ -15,12 +15,27 @@ const orderRoutes = require('./routes/orders');
 
 const app = express();
 
+
 app.disable('x-powered-by');
 app.use(helmet());
 
+const allowedOrigins = [
+  'https://alpineecommercefrontend.vercel.app',
+  'https://alpineecommercefrontend-git-main-shubhams-projects-3bcc6470.vercel.app',
+  'http://localhost:5173',
+];
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL,
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error('Not allowed by CORS'));
+  },
   credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 
 app.use(express.json());
