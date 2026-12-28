@@ -69,6 +69,25 @@ function validateProductInput(input) {
   return product;
 }
 
+function validateProductUpdate(input, currentProduct) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+    throw httpError(400, 'A product object is required');
+  }
+
+  const fields = [
+    'name', 'category', 'price', 'originalPrice', 'rating', 'reviews',
+    'badge', 'description', 'images', 'inStock', 'specifications', 'faqs',
+  ];
+  const updates = Object.fromEntries(
+    fields.filter((field) => input[field] !== undefined).map((field) => [field, input[field]])
+  );
+  if (Object.keys(updates).length === 0) {
+    throw httpError(400, 'At least one product field is required');
+  }
+
+  return validateProductInput({ ...currentProduct, ...updates });
+}
+
 function validateCustomer(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
     throw httpError(400, 'Customer details are required');
@@ -164,6 +183,7 @@ module.exports = {
   validateQuantity,
   validateCredentials,
   validateProductInput,
+  validateProductUpdate,
   validateCustomer,
   validateItems,
   validateIdempotencyKey,

@@ -1,6 +1,11 @@
 const Product = require('../models/Product');
 const Cart = require('../models/Cart');
-const { httpError, mongoObjectId, validateProductInput } = require('../utils/validation');
+const {
+  httpError,
+  mongoObjectId,
+  validateProductInput,
+  validateProductUpdate,
+} = require('../utils/validation');
 
 const PRODUCT_FIELDS = [
   '_id', 'name', 'category', 'price', 'originalPrice', 'rating', 'reviews',
@@ -34,6 +39,19 @@ exports.create = async (req, res) => {
   res.status(201).json({ product: serializeProduct(product) });
 };
 
+exports.update = async (req, res) => {
+  const id = mongoObjectId(req.params.id);
+  const product = await Product.findById(id);
+  if (!product) {
+    throw httpError(404, 'Product not found');
+  }
+
+  const input = validateProductUpdate(req.body, product.toObject());
+  product.set(input);
+  await product.save();
+  res.json({ product: serializeProduct(product) });
+};
+
 exports.remove = async (req, res) => {
   const id = mongoObjectId(req.params.id);
   const product = await Product.findByIdAndDelete(id);
@@ -43,3 +61,5 @@ exports.remove = async (req, res) => {
   await Cart.updateMany({}, { $pull: { items: { product: product._id } }, $inc: { revision: 1 } });
   res.json({ message: 'Product deleted' });
 };
+
+
