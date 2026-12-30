@@ -8,10 +8,7 @@
     "reviews": 124,
     "badge": "Bestseller",
     "description": "Bring timeless elegance to your living space with this beautifully crafted premium ceramic vase. Designed to complement modern and classic interiors.",
-    "images": [
-      "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=900",
-      "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=900"
-    ],
+    "images": ["/images/product-placeholder.svg"],
     "inStock": true,
     "specifications": [
       "Premium glazed ceramic",
@@ -39,10 +36,7 @@
     "reviews": 89,
     "badge": "Popular",
     "description": "A beautifully designed minimal table lamp that creates a warm and relaxing atmosphere in your home.",
-    "images": [
-      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900",
-      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900&sat=-20"
-    ],
+    "images": ["/images/product-placeholder.svg"],
     "inStock": true,
     "specifications": [
       "Powder-coated metal body",
@@ -70,10 +64,7 @@
     "reviews": 210,
     "badge": "New Arrival",
     "description": "Experience exceptional comfort and contemporary design with this modern lounge chair. A perfect addition to your living room.",
-    "images": [
-      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=900",
-      "https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=900"
-    ],
+    "images": ["/images/product-placeholder.svg"],
     "inStock": true,
     "specifications": [
       "Solid frame construction",
@@ -101,10 +92,7 @@
     "reviews": 156,
     "badge": null,
     "description": "Enjoy your favourite beverages in this elegant ceramic mug, crafted for everyday comfort and style.",
-    "images": [
-      "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=900",
-      "https://images.unsplash.com/photo-1577937927133-66ef06acdf18?w=900"
-    ],
+    "images": ["/images/product-placeholder.svg"],
     "inStock": true,
     "specifications": [
       "Glazed stoneware",
@@ -132,9 +120,7 @@
     "reviews": 76,
     "badge": null,
     "description": "Add a sophisticated touch to your walls with this timeless decorative wall clock.",
-    "images": [
-      "https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=900"
-    ],
+    "images": ["/images/product-placeholder.svg"],
     "inStock": true,
     "specifications": [
       "Metal face and frame",
@@ -162,9 +148,7 @@
     "reviews": 98,
     "badge": "Trending",
     "description": "A versatile wooden side table with a clean design, perfect for modern interiors.",
-    "images": [
-      "https://images.unsplash.com/photo-1499933374294-4584851497cc?w=900"
-    ],
+    "images": ["/images/product-placeholder.svg"],
     "inStock": true,
     "specifications": [
       "Natural wood finish",
@@ -192,9 +176,7 @@
     "reviews": 67,
     "badge": null,
     "description": "Create a cosy atmosphere with this elegant decorative table light.",
-    "images": [
-      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900"
-    ],
+    "images": ["/images/product-placeholder.svg"],
     "inStock": true,
     "specifications": [
       "Metal and fabric shade",
@@ -222,9 +204,7 @@
     "reviews": 54,
     "badge": null,
     "description": "A simple and stylish coffee mug designed for your everyday coffee moments.",
-    "images": [
-      "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=900"
-    ],
+    "images": ["/images/product-placeholder.svg"],
     "inStock": true,
     "specifications": [
       "Glazed ceramic",

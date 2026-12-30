@@ -115,6 +115,18 @@ function validateProductInput(input) {
   )) {
     throw httpError(400, 'Original price cannot be less than price');
   }
+  if (input.images !== undefined && (
+    !Array.isArray(input.images) ||
+    input.images.length > 8 ||
+    input.images.some((image) =>
+      typeof image !== 'string' ||
+      image.trim().length === 0 ||
+      image.length > 2048 ||
+      (!/^https:\/\//i.test(image) && !/^\/images\/[A-Za-z0-9._-]+$/.test(image))
+    )
+  )) {
+    throw httpError(400, 'images must contain at most 8 secure image URLs');
+  }
 
   const fields = [
     'name', 'category', 'price', 'originalPrice', 'rating', 'reviews',

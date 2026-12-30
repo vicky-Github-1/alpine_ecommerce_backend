@@ -5,7 +5,7 @@ Standalone Node.js, Express, and MongoDB backend for the React shop. Run all com
 ## Setup
 
 1. Use Node.js 20.19.0 or newer and MongoDB.
-2. Copy `.env.example` to `.env` in this directory and set `MONGODB_URI`, `JWT_SECRET`, and `FRONTEND_URL` (the exact frontend origin, such as `http://localhost:5173`).
+2. Copy `.env.example` to `.env` in this directory and set `MONGODB_URI`, `JWT_SECRET`, and `FRONTEND_URL` (the exact frontend origin, such as `http://localhost:5173`). To upload product images, also set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` from your Cloudinary account. Keep these values only in backend environment configuration; never put the API secret in frontend code or Postman requests.
 3. Install dependencies:
 
    ```sh
@@ -19,7 +19,7 @@ Standalone Node.js, Express, and MongoDB backend for the React shop. Run all com
    npm run dev
    ```
 
-   `npm run seed` reads `src/data/seed-products.json`, migrates legacy numeric product IDs and order references when present, and adds missing products by name without overwriting product edits. Run it before starting the API after upgrading from numeric IDs. Seeding is not part of server startup. The API listens on port 4000 by default (`PORT` can override it), and `npm start` runs the server without the development watcher.
+   `npm run seed` reads `src/data/seed-products.json`, migrates legacy numeric product IDs and order references when present, replaces existing Unsplash product image URLs with the local Alpine placeholder, and adds missing products by name without overwriting product edits. Run it before starting the API after upgrading from numeric IDs. Seeding is not part of server startup. The API listens on port 4000 by default (`PORT` can override it), and `npm start` runs the server without the development watcher.
 
 Registration always creates a customer; it never accepts a role from a public request. To grant admin access, register a user, then change that user's role to `admin` directly in MongoDB Compass or mongosh, for example: `db.users.updateOne({ email: "admin@example.com" }, { $set: { role: "admin" } })`. Sign out and back in to refresh the account display. Razorpay credentials are only needed for online payments. Do not commit `.env`.
 
@@ -65,8 +65,11 @@ Authentication endpoints are rate-limited. Passwords are bcrypt-hashed and never
 
 - `GET /api/products` — public; returns `{ "products": Product[] }`.
 - `GET /api/products/:id` — public; returns `{ "product": Product }`.
-- `POST /api/products` — admin only; accepts product details without an ID. MongoDB creates `_id` and the API returns `201 { "product": Product }`.
+- `POST /api/products` — admin only; accepts product details without an ID as JSON or `multipart/form-data`. For multipart requests, add one or more files using the `images` field; each uploaded image is stored in Cloudinary and the returned secure URLs are saved on the product. MongoDB creates `_id` and the API returns `201 { "product": Product }`.
+- `PATCH /api/products/:id` — admin only; accepts product updates as JSON or `multipart/form-data`. Uploading any files in the `images` field replaces the product's image list with the new Cloudinary URLs. If no files are uploaded and `images` is omitted, existing images remain unchanged. You may instead provide `images` as a JSON-encoded string array to replace the list without uploading.
 - `DELETE /api/products/:id` — admin only; returns `{ "message": "Product deleted" }`.
+
+Product image uploads accept up to 8 JPG, PNG, WEBP, or AVIF images per request, with a 5 MB limit per image. Example Postman `POST /api/products` form-data fields: `name` (text), `category` (text), `price` (text/number), `originalPrice` (text/number), `description` (text), `inStock` (`true`/`false`), `specifications` (JSON text such as `["Ceramic","24 cm"]`), `faqs` (JSON text such as `[{"question":"Q?","answer":"A."}]`), and `images` (File; repeat the key for multiple images). Keep the admin login cookie in Postman's cookie jar. Image uploads return `503` until the Cloudinary environment variables are configured.
 
 The public product shape is `{ _id, name, category, price, originalPrice, rating, reviews, badge, description, images, inStock, specifications, faqs }`. Create requests are validated and only product details are stored/returned. Order prices always come from the current database product, not client input.
 
