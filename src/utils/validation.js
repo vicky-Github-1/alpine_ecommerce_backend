@@ -40,6 +40,57 @@ function validateCredentials(input, registering = false) {
   return { email, password, name };
 }
 
+function validateSavedAddresses(input) {
+  if (!Array.isArray(input) || input.length > 10) {
+    throw httpError(400, 'Addresses must be an array of at most 10 entries');
+  }
+
+  const fields = {
+    phone: 20,
+    houseBuilding: 200,
+    street: 200,
+    area: 200,
+    city: 100,
+    state: 100,
+    postalCode: 20,
+    country: 100,
+  };
+  const ids = new Set();
+  let defaultCount = 0;
+  const addresses = input.map((address) => {
+    if (!address || typeof address !== 'object' || Array.isArray(address)) {
+      throw httpError(400, 'Each address must be an object');
+    }
+
+    const id = typeof address.id === 'string' ? address.id.trim() : '';
+    const label = typeof address.label === 'string' ? address.label.trim() : '';
+    if (!/^[A-Za-z0-9._:-]{8,64}$/.test(id) || ids.has(id)) {
+      throw httpError(400, 'Each address must have a unique valid ID');
+    }
+    if (!label || label.length > 50) {
+      throw httpError(400, 'Each address must have a label of at most 50 characters');
+    }
+    ids.add(id);
+
+    const result = { id, label, isDefault: address.isDefault === true };
+    for (const [field, maxLength] of Object.entries(fields)) {
+      const value = address[field] === undefined ? '' : address[field];
+      if (typeof value !== 'string' || value.length > maxLength) {
+        throw httpError(400, `Address ${field} must be a string of at most ${maxLength} characters`);
+      }
+      result[field] = value.trim();
+    }
+    if (result.isDefault) defaultCount += 1;
+    return result;
+  });
+
+  if (defaultCount > 1) {
+    throw httpError(400, 'Only one address can be the default');
+  }
+  if (addresses.length > 0 && defaultCount === 0) addresses[0].isDefault = true;
+  return addresses;
+}
+
 function validateProductInput(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
     throw httpError(400, 'A product object is required');
@@ -182,6 +233,7 @@ module.exports = {
   mongoObjectId,
   validateQuantity,
   validateCredentials,
+  validateSavedAddresses,
   validateProductInput,
   validateProductUpdate,
   validateCustomer,
