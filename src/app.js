@@ -1,4 +1,3 @@
-
 const express = require('express');
 const cookieParser = require('cookie-parser');
 const cors = require('cors');
@@ -12,7 +11,6 @@ const authRoutes = require('./routes/auth');
 const productRoutes = require('./routes/products');
 const cartRoutes = require('./routes/cart');
 const orderRoutes = require('./routes/orders');
-
 const app = express();
 
 
@@ -68,7 +66,6 @@ app.get('/', (req, res) => {
     message: 'Alpine Ecommerce API is running',
   });
 });
-
 
 
 app.get('/api/db-check', (req, res) => {
