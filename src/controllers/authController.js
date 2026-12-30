@@ -1,7 +1,12 @@
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
 const { clearAuthCookie, issueAuthCookie, publicUser } = require('../middleware/auth');
-const { httpError, validateCredentials, validateSavedAddresses } = require('../utils/validation');
+const {
+  httpError,
+  validateCredentials,
+  validatePhoneNumber,
+  validateSavedAddresses,
+} = require('../utils/validation');
 
 exports.register = async (req, res) => {
   const { email, password, name } = validateCredentials(req.body, true);
@@ -54,4 +59,10 @@ exports.saveAddresses = async (req, res) => {
   req.user.savedAddresses = savedAddresses;
   await req.user.save();
   res.json({ addresses: req.user.savedAddresses });
+};
+
+exports.updatePhone = async (req, res) => {
+  req.user.phone = validatePhoneNumber(req.body && req.body.phone);
+  await req.user.save();
+  res.json({ user: publicUser(req.user) });
 };

@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { validateSavedAddresses } = require('../src/utils/validation');
+const { validatePhoneNumber, validateSavedAddresses } = require('../src/utils/validation');
 
 const address = (overrides = {}) => ({
   id: '550e8400-e29b-41d4-a716-446655440000',
@@ -16,9 +16,9 @@ test('validates and normalizes saved address fields', () => {
   assert.equal(result.isDefault, true);
 });
 
-test('preserves the phone number with a saved address', () => {
-  const [result] = validateSavedAddresses([address({ phone: '+91 9876543210' })]);
-  assert.equal(result.phone, '+91 9876543210');
+test('validates and normalizes a user phone number', () => {
+  assert.equal(validatePhoneNumber(' +91 9876543210 '), '+91 9876543210');
+  assert.throws(() => validatePhoneNumber('abc'), { status: 400 });
 });
 
 test('marks the first address default when none is selected', () => {

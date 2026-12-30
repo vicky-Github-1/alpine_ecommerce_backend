@@ -4,7 +4,6 @@ const savedAddressSchema = new mongoose.Schema(
   {
     id: { type: String, required: true, trim: true },
     label: { type: String, required: true, trim: true, maxlength: 50 },
-    phone: { type: String, trim: true, maxlength: 20, default: "" },
     houseBuilding: { type: String, trim: true, maxlength: 200, default: "" },
     street: { type: String, trim: true, maxlength: 200, default: "" },
     area: { type: String, trim: true, maxlength: 200, default: "" },
@@ -28,6 +27,7 @@ const userSchema = new mongoose.Schema(
       trim: true,
       maxlength: 254,
     },
+    phone: { type: String, trim: true, maxlength: 20, default: "" },
     password: { type: String, required: true, select: false },
     role: {
       type: String,

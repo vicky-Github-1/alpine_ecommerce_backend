@@ -40,13 +40,20 @@ function validateCredentials(input, registering = false) {
   return { email, password, name };
 }
 
+function validatePhoneNumber(value) {
+  const phone = typeof value === 'string' ? value.trim() : '';
+  if (!/^[0-9+\-\s]{7,15}$/.test(phone)) {
+    throw httpError(400, 'A valid phone number is required');
+  }
+  return phone;
+}
+
 function validateSavedAddresses(input) {
   if (!Array.isArray(input) || input.length > 10) {
     throw httpError(400, 'Addresses must be an array of at most 10 entries');
   }
 
   const fields = {
-    phone: 20,
     houseBuilding: 200,
     street: 200,
     area: 200,
@@ -233,6 +240,7 @@ module.exports = {
   mongoObjectId,
   validateQuantity,
   validateCredentials,
+  validatePhoneNumber,
   validateSavedAddresses,
   validateProductInput,
   validateProductUpdate,

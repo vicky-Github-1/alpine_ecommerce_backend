@@ -9,5 +9,6 @@ router.post('/login', authController.login);
 router.post('/logout', authController.logout);
 router.get('/me', authenticate, authController.me);
 router.put('/addresses', authenticate, authController.saveAddresses);
+router.put('/phone', authenticate, authController.updatePhone);
 
 module.exports = router;
