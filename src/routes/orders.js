@@ -7,6 +7,7 @@ router.use(authenticate);
 
 router.get('/', requireRole('customer'), orderController.listMine);
 router.get('/admin', requireRole('admin'), orderController.listAll);
+router.get('/:id', requireRole('admin'), orderController.getAdminById);
 router.post('/cod', requireRole('customer'), orderController.createCod);
 
 router.post('/razorpay', requireRole('customer'), orderController.createRazorpay);

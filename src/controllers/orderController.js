@@ -1,4 +1,5 @@
 const crypto = require("node:crypto");
+const mongoose = require("mongoose");
 const Razorpay = require("razorpay");
 const Cart = require("../models/Cart");
 const Order = require("../models/Order");
@@ -14,7 +15,8 @@ const {
   validateCustomer,
   validateItems,
   validateIdempotencyKey,
-  validateOrderLimit,
+  parsePagination,
+  escapeRegex,
   validateOrderStatus,
   validateRazorpayCallback,
   toMinorUnits,
@@ -155,9 +157,97 @@ exports.listMine = async (req, res) => {
 };
 
 exports.listAll = async (req, res) => {
-  const limit = validateOrderLimit(req.query.limit);
-  const orders = await Order.find().sort({ createdAt: -1 }).limit(limit).lean();
-  res.json({ orders: orders.map(serializeOrder) });
+  const { page, limit, skip } = parsePagination(req.query, 50);
+  const conditions = [];
+  const search = typeof req.query.search === "string" ? req.query.search.trim() : "";
+
+  if (search) {
+    const expression = new RegExp(escapeRegex(search), "i");
+    conditions.push({
+      $or: [
+        { reference: expression },
+        { "customer.name": expression },
+        { "customer.email": expression },
+        { "customer.phone": expression },
+        { "payment.transactionId": expression },
+        ...( /^[a-f\d]{24}$/i.test(search)
+          ? [{ _id: new mongoose.Types.ObjectId(search) }]
+          : []),
+      ],
+    });
+  }
+  if (req.query.status && req.query.status !== "all") {
+    conditions.push({
+      status: validateOrderStatus(req.query.status),
+    });
+  }
+  if (req.query.paymentStatus && req.query.paymentStatus !== "all") {
+    if (!["pending", "created", "paid", "failed", "cancelled"].includes(req.query.paymentStatus)) {
+      throw httpError(400, "Invalid payment status");
+    }
+    conditions.push({ "payment.status": req.query.paymentStatus });
+  }
+  if (req.query.method && req.query.method !== "all") {
+    if (!["COD", "Razorpay"].includes(req.query.method)) {
+      throw httpError(400, "Invalid payment method");
+    }
+    conditions.push({ "payment.platform": req.query.method });
+  }
+  if (req.query.payment && req.query.payment !== "all") {
+    conditions.push({
+      $or: [
+        { "payment.status": req.query.payment },
+        { "payment.platform": req.query.payment },
+      ],
+    });
+  }
+  const filter = conditions.length ? { $and: conditions } : {};
+
+  const sortBy = req.query.sortBy || "createdAt";
+  if (!["createdAt", "total", "status"].includes(sortBy)) {
+    throw httpError(400, "Invalid order sort field");
+  }
+  const sortOrder = req.query.sortOrder || "desc";
+  if (!["asc", "desc"].includes(sortOrder)) {
+    throw httpError(400, "sortOrder must be asc or desc");
+  }
+  const direction = sortOrder === "asc" ? 1 : -1;
+  const sort = { [sortBy]: direction, _id: direction };
+
+  const [orders, totalRecords, collected] = await Promise.all([
+    Order.find(filter).sort(sort).skip(skip).limit(limit).lean(),
+    Order.countDocuments(filter),
+    Order.aggregate([
+      {
+        $match: {
+          $and: [
+            filter,
+            {
+              $or: [
+                { "payment.platform": "COD" },
+                { "payment.status": "paid" },
+              ],
+            },
+          ],
+        },
+      },
+      { $group: { _id: null, collectedTotal: { $sum: "$total" } } },
+    ]),
+  ]);
+  const totalPages = Math.ceil(totalRecords / limit);
+
+  res.json({
+    orders: orders.map(serializeOrder),
+    summary: { collectedTotal: collected[0]?.collectedTotal ?? 0 },
+    pagination: { page, limit, totalRecords, totalPages },
+  });
+};
+
+exports.getAdminById = async (req, res) => {
+  const id = mongoObjectId(req.params.id, "Order ID is invalid");
+  const order = await Order.findById(id).lean();
+  if (!order) throw httpError(404, "Order not found");
+  res.json({ order: serializeOrder(order) });
 };
 
 exports.createCod = async (req, res) => {

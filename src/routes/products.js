@@ -25,6 +25,25 @@ router.get(
   productImportExportController.exportProducts,
 );
 
+router.get(
+  "/admin",
+  authenticate,
+  requireRole("admin"),
+  productController.listAdmin,
+);
+router.get(
+  "/admin/categories",
+  authenticate,
+  requireRole("admin"),
+  productController.listAdminCategories,
+);
+router.patch(
+  "/categories/:category",
+  authenticate,
+  requireRole("admin"),
+  productController.renameCategory,
+);
+
 router.get("/", productController.list);
 router.get("/:id", productController.getById);
 router.post(

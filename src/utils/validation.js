@@ -221,6 +221,22 @@ function validateOrderLimit(value) {
   return limit;
 }
 
+function parsePagination(query, defaultLimit = 10) {
+  const page = query.page === undefined ? 1 : Number(query.page);
+  const limit = query.limit === undefined ? defaultLimit : Number(query.limit);
+  if (!Number.isInteger(page) || page < 1) {
+    throw httpError(400, 'page must be a positive integer');
+  }
+  if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
+    throw httpError(400, 'limit must be an integer from 1 to 100');
+  }
+  return { page, limit, skip: (page - 1) * limit };
+}
+
+function escapeRegex(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 function validateOrderStatus(value) {
   if (!['pending', 'accepted', 'delivered'].includes(value)) {
     throw httpError(400, 'status must be pending, accepted, or delivered');
@@ -260,6 +276,8 @@ module.exports = {
   validateItems,
   validateIdempotencyKey,
   validateOrderLimit,
+  parsePagination,
+  escapeRegex,
   validateOrderStatus,
   validateRazorpayCallback,
   toMinorUnits,

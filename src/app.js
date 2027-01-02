@@ -12,6 +12,7 @@ const productRoutes = require('./routes/products');
 const cartRoutes = require('./routes/cart');
 const orderRoutes = require('./routes/orders');
 const customerRoutes = require("./routes/customerRoutes");
+const dashboardRoutes = require("./routes/dashboard");
 const app = express();
 
 
@@ -88,6 +89,7 @@ app.use('/api/products', productRoutes);
 app.use('/api/cart', cartRoutes);
 app.use('/api/orders', orderRoutes);
 app.use("/api/customers", customerRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 // Error Handling
 app.use(notFound);

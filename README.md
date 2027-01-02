@@ -109,7 +109,12 @@ All order routes require an authenticated customer except the admin-only status 
 
 - Both checkout POST routes accept `{ "customer": CustomerDetails, "items"?: [{ "productId": "MongoDB product _id", "quantity": number }] }`. Omit `items` to check out the authenticated user's database cart. Provide `items` for Buy Now; the array must contain 1–100 entries and quantities are validated (including duplicate IDs). Product existence, stock, and price are always looked up in MongoDB; client-supplied prices are ignored.
 - `GET /api/orders` — returns `{ "orders": Order[] }` for the authenticated customer only.
-- `GET /api/orders/admin?limit=50` — admin-only latest order list (1–100) so API clients can retrieve order IDs before changing delivery status.
+- `GET /api/orders/admin?page=1&limit=10&search=...&status=...&paymentStatus=...&method=...` — admin-only paginated order list with matching totals and collected amount. Limit is 1–100.
+- `GET /api/products/admin?page=1&limit=10&search=...&category=...&stock=...&sort=...` — admin-only paginated product list and available category names.
+- `GET /api/products/admin/categories?page=1&limit=10&search=...&sortBy=name&sortOrder=asc` — admin-only paginated category aggregates.
+- `PATCH /api/products/categories/:category` — admin-only category rename; body is `{ "name": "New category" }`.
+- `GET /api/customers?page=1&limit=10&search=...&sortBy=lastOrderAt&sortOrder=desc` — admin-only paginated customers with aggregate order totals.
+- `GET /api/dashboard/admin` — admin-only dashboard statistics, the five latest orders, and the five most recently registered customers.
 - `POST /api/orders/cod` — creates a COD order. Returns `201 { "order": Order }`. A database-cart checkout clears the cart only after order creation succeeds; a Buy Now order leaves it unchanged.
 - `POST /api/orders/razorpay` — creates an online-payment order. Requires `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`. Returns `201`:
 
