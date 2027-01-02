@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const cartSchema = new mongoose.Schema(
@@ -15,12 +16,17 @@ const cartSchema = new mongoose.Schema(
           ref: "Product",
           required: true,
         },
-        quantity: { type: Number, required: true, min: 1, max: 99 },
+        quantity: {
+          type: Number,
+          required: true,
+          min: 1,
+          max: 99,
+        },
       },
     ],
-    revision: { type: Number, default: 0 },
   },
   { timestamps: true },
 );
 
-module.exports = mongoose.models.Cart || mongoose.model("Cart", cartSchema);
+module.exports =
+  mongoose.models.Cart || mongoose.model("Cart", cartSchema);
